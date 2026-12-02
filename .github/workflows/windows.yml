@@ -220,19 +220,19 @@ jobs:
           # Start dialog (width 380, centered): dropdown first, then minutes field
           # appears when "مدة محددة" is chosen, then players row, then actions.
           # Click dropdown, pick 2nd item ("مدة محددة").
-          ClickAt $cx ($cy - 60)
+          ClickAt $cx ($cy - 33)
           Start-Sleep -Seconds 2
           # Dropdown menu aligns the selected (1st) item with the field, so the
           # 2nd item ("مدة محددة") sits one row (~48px) below the field center.
-          ClickAt $cx $cy
+          ClickAt $cx ($cy + 15)
           Start-Sleep -Seconds 2
           Shot '04b-start-dialog-fixed.png'
           # Minutes field: click, select all, type 1.
           ClickAt $cx ($cy + 10)
           Keys '^(a)'; Keys '1'
-          # "ابدأ" action: far-left button of the RTL actions row (dialog is
-          # 380 wide + padding, centered; measured center ~cx-145, cy+140).
-          ClickAt ($cx - 145) ($cy + 140)
+          # "ابدأ" action: far-left button of the RTL actions row (measured
+          # from the captured dialog: center ~cx-158, cy+93).
+          ClickAt ($cx - 158) ($cy + 93)
           Start-Sleep -Seconds 4
           Shot '05-session-running.png'
           # Wait for the 1-minute fixed session to expire, then the expired chip
