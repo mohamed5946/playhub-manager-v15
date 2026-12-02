@@ -255,8 +255,9 @@ jobs:
           ClickAt ($cl + $cw - 52) ($ct + 52)
           Start-Sleep -Seconds 3
           # Settings: 4th NavigationRail destination (left rail, ~104px wide;
-          # 4 destinations centered vertically, 4th center ~ct+425).
-          ClickAt ($cl + 64) ($ct + 425)
+          # measured from the captured dashboard: the destinations group sits
+          # in the TOP of the rail, settings center ~ct+251).
+          ClickAt ($cl + 64) ($ct + 251)
           Start-Sleep -Seconds 3
           Shot '04a-settings-gate.png'
           # Gate dialog: password field (center); ENTER submits (the field's
