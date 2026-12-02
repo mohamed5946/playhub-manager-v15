@@ -88,14 +88,14 @@ void main() {
         orderItemsRepoProvider.overrideWithValue(OrderItemsRepo(db)),
         invoicesRepoProvider.overrideWithValue(InvoicesRepo(db)),
         cashboxRepoProvider.overrideWithValue(CashboxRepo(db)),
-        // المزودان غير المتزامنان بقيم جاهزة AsyncValue.data: مراقبة
-        // StreamProvider/FutureProvider حيّين داخل pumpWidget تعلّق الإطار
-        // الأول في بيئة FakeAsync (شُخّص بـ probes منفصلة) — فلا نترك أي
-        // مزود غير متزامن حيًا في هذا الاختبار.
-        clockProvider.overrideWithValue(
-            AsyncValue<DateTime>.data(DateTime.now())),
-        pricingProvider
-            .overrideWithValue(const AsyncValue<PricingConfig>.data(testPricing)),
+        // المزودان غير المتزامنان بقيم جاهزة: مراقبة StreamProvider/
+        // FutureProvider حيّين داخل pumpWidget تعلّق الإطار الأول في بيئة
+        // FakeAsync (شُخّص بـ probes منفصلة) — فلا نترك أي مزود حيّ يقرأ
+        // من الـ DB أو من مؤقت دوري في هذا الاختبار. (Riverpod 2.x لا
+        // يملك overrideWithValue على Future/StreamProvider، فنعيد
+        // التوجيه بدالة ترجع القيمة الجاهزة فورًا.)
+        clockProvider.overrideWith((ref) => Stream.value(DateTime.now())),
+        pricingProvider.overrideWith((ref) async => testPricing),
       ],
       child: MaterialApp(
         theme: buildAppTheme(),
