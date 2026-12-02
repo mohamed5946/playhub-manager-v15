@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:playhub_manager/core/money.dart';
 import 'package:playhub_manager/core/numbers.dart';
@@ -32,7 +33,11 @@ void main() {
     expect(formatDuration(599), '00:09:59');
   });
 
-  test("DateFormat for ar prints Western digits after the startup call", () {
+  test("DateFormat for ar prints Western digits after the startup call",
+      () async {
+    // بيانات اللغة العربية غير مهيأة في بيئة الاختبار (في التطبيق الحقيقي
+    // تهيئها flutter_localizations) — نهيئها هنا أولًا.
+    await initializeDateFormatting('ar', null);
     DateFormat.useNativeDigitsByDefaultFor('ar', false);
     final s = DateFormat('yyyy-MM-dd', 'ar').format(DateTime(2026, 12, 2));
     expect(s, '2026-12-02');

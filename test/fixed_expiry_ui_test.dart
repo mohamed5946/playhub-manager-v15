@@ -24,14 +24,22 @@ void main() {
   /// ثم التخلص منها يغلق الـ DB (onDispose في databaseProvider)، وبناء
   /// الشاشة قبل اكتمال مستقبل الـ DB يجعل requireValue يرمي، فيبقى
   /// _loading صحيحًا وتعلق الشاشة على الدراع الدوّار (repeat) فيعلق الاختبار.
+  /// صف الموظف يُدرج مباشرة بلا تشفير: هذان الاختباران لا يسجّلان دخولًا
+  /// أبدًا — الصف مطلوب فقط كمفتاح أجنبي لمنشئ الجلسة — فيبقى الاختبار
+  /// بلا Isolate.run (Argon2id) أصلًا.
   Future<({Database db, int partitionId})> expiredFixedSetup() async {
     final db = await fresh();
     Diag.attach(db);
-    final empId = await UsersRepo(db).create(
-        username: 'emp1',
-        displayName: 'موظف',
-        role: Roles.cashier,
-        defaultPassword: 'password1');
+    final empId = await db.insert('users', {
+      'username': 'emp1',
+      'display_name': 'موظف',
+      'password_hash': 'test-only-not-a-real-hash',
+      'password_salt': 'test-only-salt',
+      'role': Roles.cashier,
+      'must_change_password': 0,
+      'is_active': 1,
+      'created_at': DateTime.now().toIso8601String(),
+    });
     final pid = await PartitionsRepo(db).create(
         name: 'جهاز 1',
         deviceType: 'PS4',
@@ -56,6 +64,7 @@ void main() {
   }
 
   Future<void> pumpDetail(WidgetTester tester, Database db, int pid) async {
+    debugPrint('MARK pumpDetail: pumpWidget start');
     await tester.pumpWidget(ProviderScope(
       overrides: [
         databaseProvider.overrideWith((ref) async => db),
@@ -81,12 +90,17 @@ void main() {
     // _reload غير متزامن — لا نستخدم pumpAndSettle أبدًا
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 200));
+      debugPrint('MARK pumpDetail: pump $i done');
     }
+    debugPrint('MARK pumpDetail: done');
   }
 
   testWidgets('expired fixed session shows the expired chip', (tester) async {
+    debugPrint('MARK test1: setup start');
     final setup = await expiredFixedSetup();
+    debugPrint('MARK test1: setup done');
     await pumpDetail(tester, setup.db, setup.partitionId);
+    debugPrint('MARK test1: pumped, checking expects');
     expect(find.text('انتهت المدة — بانتظار الإنهاء والدفع'), findsOneWidget);
     // والجلسة ما زالت مفتوحة: زر الإنهاء موجود
     expect(find.text('إنهاء ودفع'), findsOneWidget);
@@ -94,8 +108,11 @@ void main() {
 
   testWidgets('adding from menu is blocked after fixed expiry',
       (tester) async {
+    debugPrint('MARK test2: setup start');
     final setup = await expiredFixedSetup();
+    debugPrint('MARK test2: setup done');
     await pumpDetail(tester, setup.db, setup.partitionId);
+    debugPrint('MARK test2: pumped, tapping menu');
     await tester.tap(find.text('إضافة من المنيو'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
