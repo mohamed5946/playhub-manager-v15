@@ -200,6 +200,13 @@ jobs:
           # center is ~cy+95 in the ORIGINAL layout).
           ClickAt $cx ($cy + 95)
           Start-Sleep -Seconds 6
+          Shot '02-login.png'
+          # After setup completes the app shows LOGIN (not the dashboard) —
+          # log in as admin before proceeding.
+          ClickAt $cx ($cy + 8); Keys 'admin'
+          Keys '{TAB}'; Keys 'AdminPass123'
+          Keys '{ENTER}'
+          Start-Sleep -Seconds 4
           Shot '02-dashboard.png'
           # Dashboard: stations grid, first card top-RIGHT (RTL), ~360x230.
           ClickAt ($cl + $cw - 200) ($ct + 190)
