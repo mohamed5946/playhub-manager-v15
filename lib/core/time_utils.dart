@@ -1,6 +1,8 @@
 /// حساب مدة الجلسة وسياسات التقريب — القسم 7.3
 library;
 
+import 'numbers.dart';
+
 /// دقائق قابلة للفوترة من مدة فعلية بالثواني حسب سياسة التقريب
 /// rounding: 'minute' | '5' | '15'
 int billableMinutes(int elapsedSeconds, String rounding, int minMinutes) {
@@ -36,5 +38,5 @@ String formatDuration(int totalSeconds) {
   final m = (totalSeconds % 3600) ~/ 60;
   final s = totalSeconds % 60;
   String two(int v) => v.toString().padLeft(2, '0');
-  return '${two(h)}:${two(m)}:${two(s)}';
+  return toWesternDigits('${two(h)}:${two(m)}:${two(s)}');
 }

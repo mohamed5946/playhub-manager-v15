@@ -6,6 +6,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'core/gamepad_logo.dart';
@@ -18,6 +19,10 @@ String _shorten(String m) => m.length > 500 ? '${m.substring(0, 500)}…' : m;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // قاعدة دائمة: كل الأرقام في التطبيق غربية (0-9) — DateFormat للعربية
+  // يطبع أرقامًا مشرقية (٠-٩) افتراضيًا، وهذا يشمل منتقي التاريخ في
+  // التقارير. النص العربي يبقى عربيًا؛ الأرقام فقط إنجليزية.
+  DateFormat.useNativeDigitsByDefaultFor('ar', false);
   // أي خطأ غير ممسوك في Flutter يُكتب في سجل التشخيص (شاشة الإعدادات ← التشخيص)
   final previousOnError = FlutterError.onError;
   FlutterError.onError = (details) {

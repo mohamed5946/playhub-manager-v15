@@ -37,7 +37,7 @@ class BackupRepo {
         dir = p.join(p.dirname(dbPath), 'backups');
       }
       await Directory(dir).create(recursive: true);
-      final stamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
+      final stamp = DateFormat('yyyyMMdd_HHmmss', 'en').format(DateTime.now());
       final target = p.join(dir, 'playhub_backup_$stamp.db');
       final source = await databaseFilePath();
 
