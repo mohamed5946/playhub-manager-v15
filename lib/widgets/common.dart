@@ -8,7 +8,8 @@ import 'package:flutter/services.dart';
 
 import '../core/theme.dart';
 
-/// حاوية زجاجية (Glassmorphism) بإطار سايان خفيف
+/// حاوية زجاجية (Apple frosted glass / Liquid Glass): تعبئة بيضاء
+/// شفافة ~10% + بلور + حدّ أبيض 14% + حافة علوية ألمع + ظل ناعم
 class GlassPanel extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -17,8 +18,8 @@ class GlassPanel extends StatelessWidget {
   const GlassPanel({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(16),
-    this.radius = 20,
+    this.padding = const EdgeInsets.all(22),
+    this.radius = 24,
     this.borderColor,
   });
 
@@ -27,19 +28,90 @@ class GlassPanel extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
         child: Container(
           padding: padding,
           decoration: BoxDecoration(
-            color: AppColors.surface.withOpacity(0.55),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Colors.white.withOpacity(0.10),
+                Colors.white.withOpacity(0.06),
+              ],
+            ),
             borderRadius: BorderRadius.circular(radius),
             border: Border.all(
-              color: borderColor ?? Colors.white.withOpacity(0.08),
+              color: borderColor ?? AppColors.glassBorder,
             ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.40),
+                blurRadius: 24,
+                offset: const Offset(0, 8),
+              ),
+            ],
           ),
-          child: child,
+          child: Stack(
+            children: [
+              // حافة علوية ألمع (لمعة زجاجية).
+              Positioned(
+                top: 0,
+                left: 18,
+                right: 18,
+                height: 1,
+                child: Container(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.transparent,
+                        AppColors.glassTopEdge,
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              child,
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// بلاطة زجاجية مربعة 48×48 لأيقونة خطّية رفيعة (أسلوب Apple):
+/// تعبئة بيضاء 10%، حدّ أبيض 14%، نصف قطر 14، أيقونة 24×24 بداخلها.
+class GlassIconTile extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final double size;
+  const GlassIconTile({
+    super.key,
+    required this.icon,
+    this.color = AppColors.textPrimary,
+    this.size = 48,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.10),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.glassBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.35),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Icon(icon, color: color, size: 24),
     );
   }
 }
@@ -59,20 +131,20 @@ class StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.14),
+        color: color.withOpacity(0.16),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: color.withOpacity(0.45)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: color),
+          Icon(icon, size: 15, color: color),
           const SizedBox(width: 6),
           Text(label,
               style: TextStyle(
-                  color: color, fontSize: 12, fontWeight: FontWeight.w700)),
+                  color: color, fontSize: 13, fontWeight: FontWeight.w700)),
         ],
       ),
     );
@@ -233,18 +305,26 @@ class SectionTitle extends StatelessWidget {
       children: [
         Container(
           width: 4,
-          height: 22,
+          height: 26,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.cyan, AppColors.electricBlue],
-            ),
+            color: AppColors.accent,
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.accent.withOpacity(0.45),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
         ),
-        const SizedBox(width: 10),
-        Text(text, style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(width: 12),
+        Text(text,
+            style: const TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.w800,
+                color: AppColors.textPrimary,
+                fontFamily: 'Cairo')),
         const Spacer(),
         if (trailing != null) trailing!,
       ],
@@ -280,7 +360,9 @@ void showAppSnack(BuildContext context, String message, {bool error = false}) {
 void showBlocked(BuildContext context, String reason) =>
     showAppSnack(context, reason, error: true);
 
-/// بطاقة بمظهر 3D: تدرج + حافة علوية مضيئة + ظل سفلي، وتنضغط عند اللمس
+/// بطاقة زجاجية (Apple frosted glass): تعبئة بيضاء شفافة + حدّ أبيض
+/// 14% + حافة علوية ألمع + ظل ناعم، وتنضغط عند اللمس.
+/// نفس الواجهة السابقة (Raised3D) حتى لا تتغير أي نقطة استدعاء.
 class Raised3D extends StatefulWidget {
   final Widget child;
   final VoidCallback? onTap;
@@ -291,9 +373,9 @@ class Raised3D extends StatefulWidget {
     super.key,
     required this.child,
     this.onTap,
-    this.padding = const EdgeInsets.all(16),
-    this.radius = 22,
-    this.accent = AppColors.cyan,
+    this.padding = const EdgeInsets.all(22),
+    this.radius = 24,
+    this.accent = AppColors.accent,
   });
 
   @override
@@ -318,36 +400,46 @@ class _Raised3DState extends State<Raised3D> {
         onTapCancel: () => setState(() => _down = false),
         onTapUp: (_) => setState(() => _down = false),
         onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 140),
-          curve: Curves.easeOut,
-          transform: Matrix4.translationValues(0, _down ? 3 : 0, 0),
-          padding: widget.padding,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(widget.radius),
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFF1B2A47), Color(0xFF0F1A30)],
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(widget.radius),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 140),
+              curve: Curves.easeOut,
+              transform: Matrix4.translationValues(0, _down ? 3 : 0, 0),
+              padding: widget.padding,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(widget.radius),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Colors.white.withOpacity(0.10),
+                    Colors.white.withOpacity(0.06),
+                  ],
+                ),
+                border: Border(
+                  top: BorderSide(
+                      color: Colors.white.withOpacity(0.22), width: 1.2),
+                  left: BorderSide(color: Colors.white.withOpacity(0.14)),
+                  right: BorderSide(color: Colors.white.withOpacity(0.14)),
+                  bottom: BorderSide(color: Colors.black.withOpacity(0.4)),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.40),
+                      blurRadius: 24,
+                      offset: Offset(0, lift + 4)),
+                  BoxShadow(
+                      color: widget.accent.withOpacity(_hover ? 0.20 : 0.10),
+                      blurRadius: 24,
+                      spreadRadius: -4),
+                ],
+              ),
+              child: widget.child,
             ),
-            border: Border(
-              top: BorderSide(color: Colors.white.withOpacity(0.22), width: 1.2),
-              left: BorderSide(color: Colors.white.withOpacity(0.07)),
-              right: BorderSide(color: Colors.white.withOpacity(0.07)),
-              bottom: BorderSide(color: Colors.black.withOpacity(0.5)),
-            ),
-            boxShadow: [
-              BoxShadow(
-                  color: Colors.black.withOpacity(0.65),
-                  blurRadius: 16,
-                  offset: Offset(0, lift + 4)),
-              BoxShadow(
-                  color: widget.accent.withOpacity(_hover ? 0.22 : 0.10),
-                  blurRadius: 24,
-                  spreadRadius: -4),
-            ],
           ),
-          child: widget.child,
         ),
       ),
     );

@@ -94,12 +94,12 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
       ]),
       const SizedBox(height: 14),
       Row(children: [
-        Expanded(child: _k('إجمالي الإيراد', total, AppColors.cyan)),
-        const SizedBox(width: 14),
-        Expanded(child: _k('اللعب', play, AppColors.electricBlue)),
-        const SizedBox(width: 14),
-        Expanded(child: _k('المنتجات', prod, AppColors.success)),
-        const SizedBox(width: 14),
+        Expanded(child: _k('إجمالي الإيراد', total, AppColors.accent)),
+        const SizedBox(width: 18),
+        Expanded(child: _k('اللعب', play, AppColors.running)),
+        const SizedBox(width: 18),
+        Expanded(child: _k('المنتجات', prod, AppColors.paused)),
+        const SizedBox(width: 18),
         Expanded(child: _k('الخصومات', disc, AppColors.warning)),
       ]),
       const SizedBox(height: 22),
@@ -109,9 +109,9 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Raised3D(
-            radius: 16,
-            padding: const EdgeInsets.all(14),
-            child: Row(children: [Text(e.key), const Spacer(), Text(formatPiasters(e.value), style: const TextStyle(fontWeight: FontWeight.w700))]),
+            radius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+            child: Row(children: [Text(e.key, style: const TextStyle(fontSize: 17)), const Spacer(), Text(formatPiasters(e.value), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700))]),
           ),
         ),
       const SizedBox(height: 18),
@@ -120,16 +120,16 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Raised3D(
-            radius: 16,
-            padding: const EdgeInsets.all(14),
+            radius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
             child: Row(children: [
-              Text('#${i.id}'),
+              Text('#${i.id}', style: const TextStyle(fontSize: 16)),
               const SizedBox(width: 14),
-              Text(i.partitionName),
+              Text(i.partitionName, style: const TextStyle(fontSize: 17)),
               const SizedBox(width: 14),
               Text(i.createdAt.toString().substring(0, 16), style: const TextStyle(color: AppColors.textMuted)),
               const Spacer(),
-              Text(formatPiasters(i.totalPiasters), style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text(formatPiasters(i.totalPiasters), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
             ]),
           ),
         ),
@@ -138,9 +138,9 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
 
   Widget _k(String l, int v, Color c) => Raised3D(
         accent: c,
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(22),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l, style: const TextStyle(color: AppColors.textMuted)),
+          Text(l, style: const TextStyle(color: AppColors.textMuted, fontSize: 15)),
           const SizedBox(height: 6),
           AnimatedMoney(formatPiasters(v), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: c)),
         ]),

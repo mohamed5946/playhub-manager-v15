@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/gamepad_logo.dart';
 import '../../core/theme.dart';
 import '../../state/providers.dart';
 import '../../widgets/common.dart';
@@ -44,17 +45,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: GlassPanel(
-              padding: const EdgeInsets.all(32),
+              padding: const EdgeInsets.all(40),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.sports_esports_rounded,
-                      size: 52, color: AppColors.cyan),
-                  const SizedBox(height: 12),
+                  const Center(child: NeonGamepadIcon(size: 84)),
+                  const SizedBox(height: 16),
                   Text('PlayHub Manager',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium),
+                      style: const TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textPrimary,
+                  fontFamily: 'Cairo')),
                   const SizedBox(height: 4),
                   const Text('تسجيل دخول الموظفين',
                       textAlign: TextAlign.center,
@@ -66,7 +70,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     decoration:
                         const InputDecoration(labelText: 'اسم المستخدم'),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
                   TextField(
                     controller: _password,
                     obscureText: true,
@@ -80,7 +84,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         textAlign: TextAlign.center,
                         style: const TextStyle(color: AppColors.danger)),
                   ],
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                   FilledButton(
                     onPressed: _busy ? null : _login,
                     child: Text(_busy ? 'جارٍ الدخول…' : 'دخول'),

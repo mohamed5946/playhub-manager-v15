@@ -1,12 +1,13 @@
 /// تفاصيل الـ Partition: بدء جلسة، عدّاد حي، منيو، إيقاف/استئناف، إنهاء ودفع (7.4)
 library;
 
-import 'dart:ui' show FontFeature;
+import 'dart:ui' show FontFeature, ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants.dart';
+import '../../core/gamepad_logo.dart';
 import '../../core/money.dart';
 import '../../core/theme.dart';
 import '../../core/time_utils.dart';
@@ -309,7 +310,7 @@ class _PartitionDetailState extends ConsumerState<PartitionDetailScreen> {
   Widget build(BuildContext context) {
     ref.watch(clockProvider);
     if (_loading || _partition == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(body: Center(child: SpinningGamepadLoader(size: 72)));
     }
     final p = _partition!;
     final s = _session;
@@ -343,10 +344,9 @@ class _PartitionDetailState extends ConsumerState<PartitionDetailScreen> {
                 child: s == null || bill == null
                     ? Center(
                         child: Raised3D(
-                          padding: const EdgeInsets.all(36),
+                          padding: const EdgeInsets.all(40),
                           child: Column(mainAxisSize: MainAxisSize.min, children: [
-                            const Icon(Icons.sports_esports_rounded,
-                                size: 56, color: AppColors.cyan),
+                            const NeonGamepadIcon(size: 72),
                             const SizedBox(height: 14),
                             const Text('لا توجد جلسة نشطة'),
                             const SizedBox(height: 18),
@@ -368,7 +368,7 @@ class _PartitionDetailState extends ConsumerState<PartitionDetailScreen> {
                               children: [
                                 Text(formatDuration(bill.elapsedSeconds),
                                     style: TextStyle(
-                                        fontSize: 64,
+                                        fontSize: 52,
                                         fontWeight: FontWeight.w800,
                                         color: v.color,
                                         fontFeatures: const [
@@ -389,7 +389,7 @@ class _PartitionDetailState extends ConsumerState<PartitionDetailScreen> {
                                 const SizedBox(height: 20),
                                 AnimatedMoney(formatPiasters(bill.totalPiasters),
                                     style: const TextStyle(
-                                        fontSize: 40, fontWeight: FontWeight.w800)),
+                                        fontSize: 28, fontWeight: FontWeight.w800)),
                                 const SizedBox(height: 28),
                                 Wrap(spacing: 12, runSpacing: 12, children: [
                                   FilledButton.tonalIcon(
@@ -417,7 +417,7 @@ class _PartitionDetailState extends ConsumerState<PartitionDetailScreen> {
                         Expanded(
                           flex: 4,
                           child: Raised3D(
-                            padding: const EdgeInsets.all(20),
+                            padding: const EdgeInsets.all(22),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -509,14 +509,25 @@ class _MenuSheetState extends State<_MenuSheet> {
     final list = widget.menu
         .where((p) => p.category == _cat && p.name.contains(_q))
         .toList();
-    return Container(
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(28),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
       height: MediaQuery.of(context).size.height * 0.75,
       margin: const EdgeInsets.all(24),
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.white.withOpacity(0.10),
+            Colors.white.withOpacity(0.06),
+          ],
+        ),
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: Colors.white.withOpacity(0.12)),
+        border: Border.all(color: AppColors.glassBorder),
       ),
       child: Column(children: [
         Row(children: [
@@ -573,6 +584,8 @@ class _MenuSheetState extends State<_MenuSheet> {
                 ]),
         ),
       ]),
+        ),
+      ),
     );
   }
 }

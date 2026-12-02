@@ -10,6 +10,7 @@ import '../../core/security.dart';
 import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../state/providers.dart';
+import '../../core/gamepad_logo.dart';
 import '../../widgets/common.dart';
 import '../../widgets/dialogs.dart';
 
@@ -141,10 +142,10 @@ class _ProductsTabState extends ConsumerState<_ProductsTab> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Raised3D(
-                  radius: 16,
-                  padding: const EdgeInsets.all(12),
+                  radius: 20,
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
                   child: Row(children: [
-                    Expanded(child: Text(p.name, style: TextStyle(color: p.isActive ? null : AppColors.textMuted))),
+                    Expanded(child: Text(p.name, style: TextStyle(fontSize: 17, color: p.isActive ? null : AppColors.textMuted))),
                     Text(Categories.label(p.category), style: const TextStyle(color: AppColors.textMuted)),
                     const SizedBox(width: 18),
                     Text(formatPiasters(p.pricePiasters), style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -373,10 +374,10 @@ class _PartitionsTabState extends ConsumerState<_PartitionsTab> {
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Raised3D(
-                radius: 16,
-                padding: const EdgeInsets.all(12),
+                radius: 20,
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
                 child: Row(children: [
-                  Expanded(child: Text('${p.name}  ·  ${p.deviceType}${p.isVip ? '  ·  VIP' : ''}')),
+                  Expanded(child: Text('${p.name}  ·  ${p.deviceType}${p.isVip ? '  ·  VIP' : ''}', style: const TextStyle(fontSize: 17))),
                   IconButton(onPressed: () => _edit(p), icon: const Icon(Icons.edit_outlined)),
                   IconButton(onPressed: () => _delete(p), icon: const Icon(Icons.delete_outline, color: AppColors.danger)),
                 ]),
@@ -470,10 +471,10 @@ class _EmployeesTabState extends ConsumerState<_EmployeesTab> {
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Raised3D(
-                radius: 16,
-                padding: const EdgeInsets.all(12),
+                radius: 20,
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
                 child: Row(children: [
-                  Expanded(child: Text('${u.displayName}  (${u.username})')),
+                  Expanded(child: Text('${u.displayName}  (${u.username})', style: const TextStyle(fontSize: 17))),
                   Text(Roles.label(u.role), style: const TextStyle(color: AppColors.textMuted)),
                   const SizedBox(width: 12),
                   TextButton(
@@ -572,7 +573,7 @@ class _AuditTab extends ConsumerWidget {
               dense: true,
               title: Text('${e.action}  ·  ${e.entity}${e.details != null ? '  ·  ${e.details}' : ''}'),
               subtitle: Text('${e.actorName} (${Roles.label(e.actorRole)})  ·  ${e.createdAt.toString().substring(0, 19)}',
-                  style: const TextStyle(color: AppColors.textMuted)),
+                  style: const TextStyle(color: AppColors.textMuted, fontSize: 15)),
             ),
         ]);
       },
@@ -663,7 +664,7 @@ class _DiagnosticsTabState extends ConsumerState<_DiagnosticsTab> {
       const SizedBox(height: 12),
       Expanded(
         child: _loading
-            ? const Center(child: CircularProgressIndicator())
+            ? const Center(child: SpinningGamepadLoader(size: 72))
             : _rows.isEmpty
                 ? const Center(child: Text('لا توجد سجلات تشخيص'))
                 : StaggeredList(children: [

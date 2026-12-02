@@ -112,7 +112,7 @@ class _CashboxScreenState extends ConsumerState<CashboxScreen> {
         Raised3D(
           padding: const EdgeInsets.all(28),
           child: Row(children: [
-            const Icon(Icons.lock_outline_rounded, size: 38, color: AppColors.cyan),
+            const Icon(Icons.lock_outline_rounded, size: 38, color: AppColors.accent),
             const SizedBox(width: 16),
             const Expanded(child: Text('لا توجد وردية مفتوحة. افتح وردية لبدء استقبال المدفوعات.')),
             FilledButton(onPressed: _open, child: const Text('فتح وردية')),
@@ -120,9 +120,9 @@ class _CashboxScreenState extends ConsumerState<CashboxScreen> {
         )
       else ...[
         Row(children: [
-          Expanded(child: _stat('الرصيد المتوقع', formatPiasters(shift.expectedBalancePiasters), AppColors.cyan)),
+          Expanded(child: _stat('الرصيد المتوقع', formatPiasters(shift.expectedBalancePiasters), AppColors.accent)),
           const SizedBox(width: 18),
-          Expanded(child: _stat('الرصيد الافتتاحي', formatPiasters(shift.openingBalancePiasters), AppColors.electricBlue)),
+          Expanded(child: _stat('الرصيد الافتتاحي', formatPiasters(shift.openingBalancePiasters), AppColors.running)),
         ]),
         const SizedBox(height: 18),
         Wrap(spacing: 12, children: [
@@ -135,10 +135,10 @@ class _CashboxScreenState extends ConsumerState<CashboxScreen> {
         const SectionTitle('حركات الوردية'),
         for (final m in _moves)
           Raised3D(
-            radius: 16,
-            padding: const EdgeInsets.all(12),
+            radius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
             child: Row(children: [
-              Text(CashMovementTypes.label(m['type'] as String)),
+              Text(CashMovementTypes.label(m['type'] as String), style: const TextStyle(fontSize: 17)),
               const SizedBox(width: 12),
               Expanded(child: Text((m['note'] as String?) ?? '', style: const TextStyle(color: AppColors.textMuted))),
               Text(formatPiasters(m['amount_piasters'] as int), style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -151,10 +151,10 @@ class _CashboxScreenState extends ConsumerState<CashboxScreen> {
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Raised3D(
-            radius: 16,
-            padding: const EdgeInsets.all(14),
+            radius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
             child: Row(children: [
-              Text('وردية #${s.id}'),
+              Text('وردية #${s.id}', style: const TextStyle(fontSize: 17)),
               const SizedBox(width: 16),
               Text(s.openedAt.toString().substring(0, 16), style: const TextStyle(color: AppColors.textMuted)),
               const Spacer(),
@@ -175,7 +175,7 @@ class _CashboxScreenState extends ConsumerState<CashboxScreen> {
         accent: c,
         padding: const EdgeInsets.all(22),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(label, style: const TextStyle(color: AppColors.textMuted)),
+          Text(label, style: const TextStyle(color: AppColors.textMuted, fontSize: 15)),
           const SizedBox(height: 8),
           AnimatedMoney(value, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: c)),
         ]),

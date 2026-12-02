@@ -1,6 +1,8 @@
 /// الإطار الرئيسي: شريط تنقل جانبي + قفل الإعدادات بباسورد الأدمن (القسم 5.2)
 library;
 
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -100,7 +102,7 @@ class _MainShellState extends ConsumerState<MainShell> {
           children: [
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
+                padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -110,7 +112,7 @@ class _MainShellState extends ConsumerState<MainShell> {
                       const Spacer(),
                       StatusChip(
                           label: '${user.displayName} · ${Roles.label(user.role)}',
-                          color: AppColors.cyan,
+                          color: AppColors.accent,
                           icon: Icons.person_rounded),
                       const SizedBox(width: 12),
                       OutlinedButton.icon(
@@ -131,30 +133,39 @@ class _MainShellState extends ConsumerState<MainShell> {
                 ),
               ),
             ),
-            Container(
+            // القائمة الجانبية كما هي (104px على الحافة، radius 28،
+            // زوايا شفافة) — بمظهر زجاج Apple فقط، بلا أي تغيير في المكان
+            // أو الحجم أو الوجهات.
+            ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                child: Container(
               width: 104,
               margin: const EdgeInsets.all(12),
-              // قائمة جانبية بمظهر 3D: تدرج + حافة علوية مضيئة + ظل عميق
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(28),
-                gradient: const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFF1B2A47), Color(0xFF0B1426)],
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Colors.white.withOpacity(0.10),
+                    Colors.white.withOpacity(0.06),
+                  ],
                 ),
                 border: Border(
                   top: BorderSide(color: Colors.white.withOpacity(0.22), width: 1.2),
-                  left: BorderSide(color: Colors.white.withOpacity(0.07)),
-                  right: BorderSide(color: Colors.white.withOpacity(0.07)),
-                  bottom: BorderSide(color: Colors.black.withOpacity(0.5)),
+                  left: BorderSide(color: Colors.white.withOpacity(0.14)),
+                  right: BorderSide(color: Colors.white.withOpacity(0.14)),
+                  bottom: BorderSide(color: Colors.black.withOpacity(0.4)),
                 ),
                 boxShadow: [
                   BoxShadow(
-                      color: Colors.black.withOpacity(0.7),
+                      color: Colors.black.withOpacity(0.40),
                       blurRadius: 28,
                       offset: const Offset(0, 12)),
                   BoxShadow(
-                      color: AppColors.cyan.withOpacity(0.08),
+                      color: AppColors.accent.withOpacity(0.08),
                       blurRadius: 30,
                       spreadRadius: -6),
                 ],
@@ -180,6 +191,8 @@ class _MainShellState extends ConsumerState<MainShell> {
                       selectedIcon: Icon(Icons.settings_rounded),
                       label: Text('الإعدادات')),
                 ],
+              ),
+                ),
               ),
             ),
           ],
