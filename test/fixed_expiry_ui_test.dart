@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:playhub_manager/core/constants.dart';
+import 'package:playhub_manager/core/gamepad_logo.dart';
 import 'package:playhub_manager/core/theme.dart';
 import 'package:playhub_manager/data/database.dart';
 import 'package:playhub_manager/data/repos_core.dart';
@@ -94,6 +95,35 @@ void main() {
     }
     debugPrint('MARK pumpDetail: done');
   }
+
+  // ---- PROBES: تضييق مكان التعليق داخل pumpWidget (تحذف بعد التشخيص) ----
+  testWidgets('probe: loader alone pumps', (tester) async {
+    debugPrint('MARK probe1: pumpWidget start');
+    await tester.pumpWidget(MaterialApp(
+      theme: buildAppTheme(),
+      home:
+          const Scaffold(body: Center(child: SpinningGamepadLoader(size: 72))),
+    ));
+    debugPrint('MARK probe1: pumpWidget done');
+    await tester.pump(const Duration(milliseconds: 200));
+    debugPrint('MARK probe1: pump done');
+    expect(find.byType(SpinningGamepadLoader), findsOneWidget);
+  }, timeout: const Timeout(Duration(minutes: 1)));
+
+  testWidgets('probe: screen with idle partition pumps', (tester) async {
+    debugPrint('MARK probe2: setup start');
+    final db = await fresh();
+    Diag.attach(db);
+    final pid = await PartitionsRepo(db).create(
+        name: 'جهاز 1',
+        deviceType: 'PS4',
+        isVip: false,
+        status: PartitionStatus.available);
+    debugPrint('MARK probe2: setup done');
+    await pumpDetail(tester, db, pid);
+    debugPrint('MARK probe2: pumped');
+    expect(find.text('لا توجد جلسة نشطة'), findsOneWidget);
+  }, timeout: const Timeout(Duration(minutes: 1)));
 
   testWidgets('expired fixed session shows the expired chip', (tester) async {
     debugPrint('MARK test1: setup start');
