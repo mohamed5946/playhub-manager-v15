@@ -149,6 +149,109 @@ void main() {
     expect(find.text('ready'), findsOneWidget);
   }, timeout: const Timeout(Duration(minutes: 1)));
 
+  testWidgets('probe: consumer watching ONLY clock pumps', (tester) async {
+    debugPrint('MARK probe4: setup start');
+    final db = await fresh();
+    Diag.attach(db);
+    debugPrint('MARK probe4: setup done');
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        databaseProvider.overrideWith((ref) async => db),
+        settingsRepoProvider.overrideWithValue(SettingsRepo(db)),
+        usersRepoProvider.overrideWithValue(UsersRepo(db)),
+        auditRepoProvider.overrideWithValue(AuditRepo(db)),
+        diagnosticsRepoProvider.overrideWithValue(DiagnosticsRepo(db)),
+        partitionsRepoProvider.overrideWithValue(PartitionsRepo(db)),
+        productsRepoProvider.overrideWithValue(ProductsRepo(db)),
+        sessionsRepoProvider.overrideWithValue(SessionsRepo(db)),
+        orderItemsRepoProvider.overrideWithValue(OrderItemsRepo(db)),
+        invoicesRepoProvider.overrideWithValue(InvoicesRepo(db)),
+        cashboxRepoProvider.overrideWithValue(CashboxRepo(db)),
+        clockProvider.overrideWith((ref) => Stream.value(DateTime.now())),
+      ],
+      child: MaterialApp(
+        theme: buildAppTheme(),
+        home: Scaffold(
+          body: Consumer(builder: (context, ref, _) {
+            final c = ref.watch(clockProvider).valueOrNull;
+            return Text(c == null ? 'loading' : 'ready');
+          }),
+        ),
+      ),
+    ));
+    debugPrint('MARK probe4: pumpWidget done');
+    await tester.pump(const Duration(milliseconds: 200));
+    debugPrint('MARK probe4: pump done');
+    expect(find.text('ready'), findsOneWidget);
+  }, timeout: const Timeout(Duration(minutes: 1)));
+
+  testWidgets('probe: consumer watching ONLY pricing pumps', (tester) async {
+    debugPrint('MARK probe5: setup start');
+    final db = await fresh();
+    Diag.attach(db);
+    debugPrint('MARK probe5: setup done');
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        databaseProvider.overrideWith((ref) async => db),
+        settingsRepoProvider.overrideWithValue(SettingsRepo(db)),
+        usersRepoProvider.overrideWithValue(UsersRepo(db)),
+        auditRepoProvider.overrideWithValue(AuditRepo(db)),
+        diagnosticsRepoProvider.overrideWithValue(DiagnosticsRepo(db)),
+        partitionsRepoProvider.overrideWithValue(PartitionsRepo(db)),
+        productsRepoProvider.overrideWithValue(ProductsRepo(db)),
+        sessionsRepoProvider.overrideWithValue(SessionsRepo(db)),
+        orderItemsRepoProvider.overrideWithValue(OrderItemsRepo(db)),
+        invoicesRepoProvider.overrideWithValue(InvoicesRepo(db)),
+        cashboxRepoProvider.overrideWithValue(CashboxRepo(db)),
+        clockProvider.overrideWith((ref) => Stream.value(DateTime.now())),
+      ],
+      child: MaterialApp(
+        theme: buildAppTheme(),
+        home: Scaffold(
+          body: Consumer(builder: (context, ref, _) {
+            final pricing = ref.watch(pricingProvider).valueOrNull;
+            return Text(pricing == null ? 'loading' : 'ready');
+          }),
+        ),
+      ),
+    ));
+    debugPrint('MARK probe5: pumpWidget done');
+    await tester.pump(const Duration(milliseconds: 200));
+    debugPrint('MARK probe5: pump done');
+    expect(find.text('ready'), findsOneWidget);
+  }, timeout: const Timeout(Duration(minutes: 1)));
+
+  testWidgets('probe: ProviderScope with no consumer pumps', (tester) async {
+    debugPrint('MARK probe6: setup start');
+    final db = await fresh();
+    Diag.attach(db);
+    debugPrint('MARK probe6: setup done');
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        databaseProvider.overrideWith((ref) async => db),
+        settingsRepoProvider.overrideWithValue(SettingsRepo(db)),
+        usersRepoProvider.overrideWithValue(UsersRepo(db)),
+        auditRepoProvider.overrideWithValue(AuditRepo(db)),
+        diagnosticsRepoProvider.overrideWithValue(DiagnosticsRepo(db)),
+        partitionsRepoProvider.overrideWithValue(PartitionsRepo(db)),
+        productsRepoProvider.overrideWithValue(ProductsRepo(db)),
+        sessionsRepoProvider.overrideWithValue(SessionsRepo(db)),
+        orderItemsRepoProvider.overrideWithValue(OrderItemsRepo(db)),
+        invoicesRepoProvider.overrideWithValue(InvoicesRepo(db)),
+        cashboxRepoProvider.overrideWithValue(CashboxRepo(db)),
+        clockProvider.overrideWith((ref) => Stream.value(DateTime.now())),
+      ],
+      child: MaterialApp(
+        theme: buildAppTheme(),
+        home: const Scaffold(body: Text('plain')),
+      ),
+    ));
+    debugPrint('MARK probe6: pumpWidget done');
+    await tester.pump(const Duration(milliseconds: 200));
+    debugPrint('MARK probe6: pump done');
+    expect(find.text('plain'), findsOneWidget);
+  }, timeout: const Timeout(Duration(minutes: 1)));
+
   testWidgets('probe: screen with idle partition pumps', (tester) async {
     debugPrint('MARK probe2: setup start');
     final db = await fresh();
