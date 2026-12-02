@@ -2,7 +2,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants.dart';
@@ -105,7 +104,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       children: [
         const Center(child: NeonGamepadIcon(size: 84)),
         const SizedBox(height: 16),
-        Text('أهلاً بك في PlayHub Manager',
+        const Text('أهلاً بك في PlayHub Manager',
             textAlign: TextAlign.center,
             style: const TextStyle(
                   fontSize: 30,
@@ -152,7 +151,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('عدد الـ Partitions الابتدائي',
+        const Text('عدد الـ Partitions الابتدائي',
             textAlign: TextAlign.center,
             style: const TextStyle(
                   fontSize: 30,

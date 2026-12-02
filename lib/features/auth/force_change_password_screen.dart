@@ -57,7 +57,7 @@ class _ForceChangePasswordScreenState
                           icon: Icons.lock_reset_rounded,
                           color: AppColors.warning, size: 72)),
                   const SizedBox(height: 16),
-                  Text('تغيير كلمة المرور إجباري',
+                  const Text('تغيير كلمة المرور إجباري',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                   fontSize: 30,

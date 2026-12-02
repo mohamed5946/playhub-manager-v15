@@ -28,10 +28,12 @@ class _CashboxScreenState extends ConsumerState<CashboxScreen> {
     final shift = await repo.openShift();
     final moves = shift == null ? <Map<String, Object?>>[] : await repo.movementsForShift(shift.id);
     final hist = await repo.history();
-    if (mounted) setState(() {
-      _moves = moves;
-      _history = hist;
-    });
+    if (mounted) {
+      setState(() {
+        _moves = moves;
+        _history = hist;
+      });
+    }
   }
 
   @override
@@ -76,7 +78,7 @@ class _CashboxScreenState extends ConsumerState<CashboxScreen> {
     final u = ref.read(authProvider).user!;
     await ref.read(cashboxRepoProvider).addMovement(
         shiftId: shift.id, employeeId: u.id, type: type, amountPiasters: amt, note: note);
-    await _log('cash_${type}', '${formatPiasters(amt)} - $note');
+    await _log('cash_$type', '${formatPiasters(amt)} - $note');
     ref.invalidate(openShiftProvider);
     await _load();
   }
@@ -89,6 +91,7 @@ class _CashboxScreenState extends ConsumerState<CashboxScreen> {
       }
       return;
     }
+    if (!mounted) return;
     final amt = await askMoney(context, 'إغلاق الوردية', label: 'الرصيد الفعلي في الدرج (ج.م)');
     if (amt == null) return;
     await ref.read(cashboxRepoProvider).close(shift.id, amt);

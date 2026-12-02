@@ -73,7 +73,10 @@ class _PartitionDetailState extends ConsumerState<PartitionDetailScreen> {
       showBlocked(context, 'لا يمكن بدء جلسة: الجهاز في حالة صيانة أو معطّل');
       return;
     }
-    if (await ref.read(sessionsRepoProvider).activeForPartition(p.id) != null) {
+    final active =
+        await ref.read(sessionsRepoProvider).activeForPartition(p.id);
+    if (!mounted) return;
+    if (active != null) {
       showBlocked(context, 'يوجد جلسة نشطة بالفعل على هذا الجهاز');
       return;
     }
@@ -208,6 +211,7 @@ class _PartitionDetailState extends ConsumerState<PartitionDetailScreen> {
     }
     if (!mounted) return;
     final reason = await askText(context, 'سبب الحذف', label: 'السبب');
+    if (!mounted) return;
     if (reason == null) return;
     if (reason.isEmpty) {
       showBlocked(context, 'سبب الحذف مطلوب ولا يمكن حذف بند بدون سبب');

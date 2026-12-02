@@ -52,7 +52,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 children: [
                   const Center(child: NeonGamepadIcon(size: 84)),
                   const SizedBox(height: 16),
-                  Text('PlayHub Manager',
+                  const Text('PlayHub Manager',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                   fontSize: 30,

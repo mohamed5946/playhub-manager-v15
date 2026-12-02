@@ -1,7 +1,6 @@
 /// شاشة الأجهزة: شبكة بطاقات Partitions بمظهر 3D (القسم 7.1)
 library;
 
-import 'dart:ui' show FontFeature;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

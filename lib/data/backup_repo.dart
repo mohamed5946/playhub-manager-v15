@@ -95,7 +95,7 @@ class BackupRepo {
       await File(target).copy(safety); // نسخة أمان قبل الاستبدال
       await File(backupFile).copy(target);
       await Diag.log('info', 'backup', 'تمت استعادة نسخة احتياطية');
-      return BackupResult(true,
+      return const BackupResult(true,
           'تمت الاستعادة. أعد تشغيل البرنامج لتعمل بالبيانات المستعادة.');
     } catch (e) {
       return BackupResult(false, 'فشلت الاستعادة: $e');
