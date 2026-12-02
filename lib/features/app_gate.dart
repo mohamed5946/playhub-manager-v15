@@ -4,7 +4,6 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/gamepad_logo.dart';
 import '../core/theme.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/auth/login_screen.dart';
@@ -31,7 +30,9 @@ class AppGate extends ConsumerWidget {
     final auth = ref.watch(authProvider);
 
     return setup.when(
-      loading: () => const SplashScreen(),
+      loading: () => const Scaffold(
+          body: AppBackground(
+              child: Center(child: CircularProgressIndicator()))),
       error: (e, _) => Scaffold(
           body: AppBackground(child: Center(child: Text('خطأ: $e')))),
       data: (s) {

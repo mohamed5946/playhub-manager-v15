@@ -47,23 +47,17 @@ class _ForceChangePasswordScreenState
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: GlassPanel(
-              padding: const EdgeInsets.all(40),
+              padding: const EdgeInsets.all(32),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Center(
-                      child: GlassIconTile(
-                          icon: Icons.lock_reset_rounded,
-                          color: AppColors.warning, size: 72)),
-                  const SizedBox(height: 16),
-                  const Text('تغيير كلمة المرور إجباري',
+                  const Icon(Icons.lock_reset_rounded,
+                      size: 48, color: AppColors.warning),
+                  const SizedBox(height: 12),
+                  Text('تغيير كلمة المرور إجباري',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
-                  fontFamily: 'Cairo')),
+                      style: Theme.of(context).textTheme.headlineMedium),
                   const SizedBox(height: 6),
                   Text(
                     'مرحبًا ${user?.displayName ?? ''} — هذا أول دخول لك. اكتب كلمة مرور جديدة خاصة بك مرتين قبل فتح النظام.',
@@ -77,7 +71,7 @@ class _ForceChangePasswordScreenState
                     decoration: const InputDecoration(
                         labelText: 'كلمة المرور الجديدة'),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   TextField(
                     controller: _p2,
                     obscureText: true,
@@ -91,7 +85,7 @@ class _ForceChangePasswordScreenState
                         textAlign: TextAlign.center,
                         style: const TextStyle(color: AppColors.danger)),
                   ],
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 20),
                   FilledButton(
                     onPressed: _busy ? null : _submit,
                     child: const Text('حفظ ودخول'),

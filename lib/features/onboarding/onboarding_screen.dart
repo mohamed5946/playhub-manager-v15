@@ -2,10 +2,10 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants.dart';
-import '../../core/gamepad_logo.dart';
 import '../../core/security.dart';
 import '../../core/theme.dart';
 import '../../state/providers.dart';
@@ -88,7 +88,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 460),
             child: GlassPanel(
-              padding: const EdgeInsets.all(40),
+              padding: const EdgeInsets.all(32),
               child: _step == 0 ? _passwordStep() : _partitionsStep(),
             ),
           ),
@@ -102,15 +102,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Center(child: NeonGamepadIcon(size: 84)),
-        const SizedBox(height: 16),
-        const Text('أهلاً بك في PlayHub Manager',
+        const Icon(Icons.rocket_launch_rounded,
+            size: 48, color: AppColors.cyan),
+        const SizedBox(height: 12),
+        Text('أهلاً بك في PlayHub Manager',
             textAlign: TextAlign.center,
-            style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
-                  fontFamily: 'Cairo')),
+            style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 6),
         const Text(
           'الخطوة الأولى: أنشئ باسورد الأدمن (٨ أحرف على الأقل). تدخل به باسم المستخدم admin، وهو أيضًا مفتاح شاشة الإعدادات.',
@@ -123,7 +120,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           obscureText: true,
           decoration: const InputDecoration(labelText: 'باسورد الأدمن'),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         TextField(
           controller: _p2,
           obscureText: true,
@@ -137,7 +134,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               textAlign: TextAlign.center,
               style: const TextStyle(color: AppColors.danger)),
         ],
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
         FilledButton(
           onPressed: _busy ? null : _createAdminPassword,
           child: const Text('إنشاء الباسورد'),
@@ -151,13 +148,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('عدد الـ Partitions الابتدائي',
+        Text('عدد الـ Partitions الابتدائي',
             textAlign: TextAlign.center,
-            style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
-                  fontFamily: 'Cairo')),
+            style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 6),
         const Text(
           'كل Partition = غرفة + جهاز PlayStation واحد. العدد هنا هو عدد الأجهزة التي يبدأ بها الشغل، ويمكن إضافة المزيد لاحقًا من الإعدادات في أي وقت.',

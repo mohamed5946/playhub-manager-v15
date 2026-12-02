@@ -9,7 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:window_manager/window_manager.dart';
 
-import 'core/gamepad_logo.dart';
 import 'core/theme.dart';
 import 'data/database.dart';
 import 'features/app_gate.dart';
@@ -84,7 +83,11 @@ class _BootstrapState extends ConsumerState<_Bootstrap> {
   Widget build(BuildContext context) {
     final dbAsync = ref.watch(databaseProvider);
     return dbAsync.when(
-      loading: () => const SplashScreen(),
+      loading: () => const Scaffold(
+        body: AppBackground(
+          child: Center(child: CircularProgressIndicator()),
+        ),
+      ),
       error: (e, _) => Scaffold(
         body: AppBackground(
           child: Center(child: Text('تعذر فتح قاعدة البيانات: $e')),

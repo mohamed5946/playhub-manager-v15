@@ -11,14 +11,13 @@ import '../../core/time_utils.dart';
 import '../../data/models.dart';
 import '../../services/billing.dart';
 import '../../state/providers.dart';
-import '../../core/gamepad_logo.dart';
 import '../../widgets/common.dart';
 import 'partition_detail_screen.dart';
 
 ({String label, Color color, IconData icon}) visualFor(
     Partition p, GameSession? s) {
   if (p.status == PartitionStatus.disabled) {
-    return (label: 'معطّل', color: AppColors.systemGray, icon: Icons.block_rounded);
+    return (label: 'معطّل', color: AppColors.textMuted, icon: Icons.block_rounded);
   }
   if (p.status == PartitionStatus.maintenance) {
     return (label: 'صيانة', color: AppColors.maintenance, icon: Icons.build_rounded);
@@ -33,7 +32,7 @@ import 'partition_detail_screen.dart';
   if (s.status == SessionStatus.paused) {
     return (label: 'متوقف مؤقتًا', color: AppColors.paused, icon: Icons.pause_circle_rounded);
   }
-  return (label: 'يعمل', color: AppColors.running, icon: Icons.play_circle_rounded);
+  return (label: 'يعمل', color: AppColors.cyan, icon: Icons.play_circle_rounded);
 }
 
 class StationsScreen extends ConsumerWidget {
@@ -47,7 +46,7 @@ class StationsScreen extends ConsumerWidget {
     ref.watch(clockProvider);
 
     return parts.when(
-      loading: () => const Center(child: SpinningGamepadLoader(size: 72)),
+      loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) => Center(child: Text('خطأ: $e')),
       data: (list) {
         final map = sessions.valueOrNull ?? {};
@@ -63,8 +62,8 @@ class StationsScreen extends ConsumerWidget {
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
             maxCrossAxisExtent: 360,
             mainAxisExtent: 230,
-            crossAxisSpacing: 18,
-            mainAxisSpacing: 18,
+            crossAxisSpacing: 20,
+            mainAxisSpacing: 22,
           ),
           itemCount: visible.length,
           itemBuilder: (ctx, i) => StaggeredItem(
@@ -102,7 +101,7 @@ class _StationCard extends ConsumerWidget {
             builder: (_) => PartitionDetailScreen(partitionId: partition.id)));
         ref.invalidate(activeSessionsProvider);
       },
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -117,7 +116,7 @@ class _StationCard extends ConsumerWidget {
           const SizedBox(height: 4),
           Text(
               '${partition.deviceType}${partition.deviceModel != null ? ' · ${partition.deviceModel}' : ''}${partition.isVip ? ' · VIP' : ''}',
-              style: const TextStyle(color: AppColors.textMuted, fontSize: 15)),
+              style: const TextStyle(color: AppColors.textMuted, fontSize: 13)),
           const Spacer(),
           if (session != null) ...[
             Text(timer,
@@ -129,7 +128,7 @@ class _StationCard extends ConsumerWidget {
             const SizedBox(height: 2),
             AnimatedMoney(amount,
                 style: const TextStyle(
-                    fontSize: 20, fontWeight: FontWeight.w700)),
+                    fontSize: 18, fontWeight: FontWeight.w700)),
           ] else
             Text(
               partition.status == PartitionStatus.maintenance
