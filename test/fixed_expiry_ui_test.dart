@@ -88,6 +88,7 @@ void main() {
         home: PartitionDetailScreen(partitionId: pid),
       ),
     ));
+    debugPrint('MARK pumpDetail: pumpWidget done');
     // _reload غير متزامن — لا نستخدم pumpAndSettle أبدًا
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 200));
@@ -108,6 +109,44 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     debugPrint('MARK probe1: pump done');
     expect(find.byType(SpinningGamepadLoader), findsOneWidget);
+  }, timeout: const Timeout(Duration(minutes: 1)));
+
+  testWidgets('probe: minimal consumer watching clock+pricing pumps',
+      (tester) async {
+    debugPrint('MARK probe3: setup start');
+    final db = await fresh();
+    Diag.attach(db);
+    debugPrint('MARK probe3: setup done');
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        databaseProvider.overrideWith((ref) async => db),
+        settingsRepoProvider.overrideWithValue(SettingsRepo(db)),
+        usersRepoProvider.overrideWithValue(UsersRepo(db)),
+        auditRepoProvider.overrideWithValue(AuditRepo(db)),
+        diagnosticsRepoProvider.overrideWithValue(DiagnosticsRepo(db)),
+        partitionsRepoProvider.overrideWithValue(PartitionsRepo(db)),
+        productsRepoProvider.overrideWithValue(ProductsRepo(db)),
+        sessionsRepoProvider.overrideWithValue(SessionsRepo(db)),
+        orderItemsRepoProvider.overrideWithValue(OrderItemsRepo(db)),
+        invoicesRepoProvider.overrideWithValue(InvoicesRepo(db)),
+        cashboxRepoProvider.overrideWithValue(CashboxRepo(db)),
+        clockProvider.overrideWith((ref) => Stream.value(DateTime.now())),
+      ],
+      child: MaterialApp(
+        theme: buildAppTheme(),
+        home: Scaffold(
+          body: Consumer(builder: (context, ref, _) {
+            ref.watch(clockProvider);
+            final pricing = ref.watch(pricingProvider).valueOrNull;
+            return Text(pricing == null ? 'loading' : 'ready');
+          }),
+        ),
+      ),
+    ));
+    debugPrint('MARK probe3: pumpWidget done');
+    await tester.pump(const Duration(milliseconds: 200));
+    debugPrint('MARK probe3: pump done');
+    expect(find.text('ready'), findsOneWidget);
   }, timeout: const Timeout(Duration(minutes: 1)));
 
   testWidgets('probe: screen with idle partition pumps', (tester) async {
