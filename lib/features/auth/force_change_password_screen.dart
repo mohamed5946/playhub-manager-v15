@@ -59,7 +59,7 @@ class _ForceChangePasswordScreenState
                   const SizedBox(height: 16),
                   const Text('تغيير كلمة المرور إجباري',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textPrimary,

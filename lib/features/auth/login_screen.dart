@@ -54,7 +54,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const SizedBox(height: 16),
                   const Text('PlayHub Manager',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textPrimary,

@@ -106,7 +106,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         const SizedBox(height: 16),
         const Text('أهلاً بك في PlayHub Manager',
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textPrimary,
@@ -153,7 +153,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       children: [
         const Text('عدد الـ Partitions الابتدائي',
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textPrimary,
