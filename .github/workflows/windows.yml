@@ -227,12 +227,16 @@ jobs:
           ClickAt $cx ($cy + 15)
           Start-Sleep -Seconds 2
           Shot '04b-start-dialog-fixed.png'
-          # Minutes field: click, select all, type 1.
+          # Minutes field: click, select all, type 1. (Ctrl+A via SendKeys
+          # does not select here, so clear with END + backspaces instead —
+          # the field starts as "60".)
           ClickAt $cx ($cy + 10)
-          Keys '^(a)'; Keys '1'
+          Keys '{END}'; Keys '{BACKSPACE}'; Keys '{BACKSPACE}'; Keys '{BACKSPACE}'
+          Keys '1'
           # "ابدأ" action: far-left button of the RTL actions row (measured
-          # from the captured dialog: center ~cx-158, cy+93).
-          ClickAt ($cx - 158) ($cy + 93)
+          # from the captured dialog WITH the minutes field visible: the
+          # field grows the dialog, pushing the button to ~cx-158, cy+121).
+          ClickAt ($cx - 158) ($cy + 121)
           Start-Sleep -Seconds 4
           Shot '05-session-running.png'
           # Wait for the 1-minute fixed session to expire, then the expired chip
