@@ -195,17 +195,19 @@ jobs:
           Keys '{TAB}'; Keys '{ENTER}'
           Start-Sleep -Seconds 3
           Shot '01b-step2-partitions.png'
-          # Step 1: partition count stepper, then "ابدأ العمل" button (last element,
-          # estimated below card center).
-          ClickAt $cx ($cy + 150)
+          # Step 1: partition count stepper, then "ابدأ العمل" button (last element
+          # of the centered card; measured from the captured screen: button
+          # center is ~cy+95 in the ORIGINAL layout).
+          ClickAt $cx ($cy + 95)
           Start-Sleep -Seconds 6
           Shot '02-dashboard.png'
           # Dashboard: stations grid, first card top-RIGHT (RTL), ~360x230.
           ClickAt ($cl + $cw - 200) ($ct + 190)
           Start-Sleep -Seconds 4
           Shot '03-partition-detail-idle.png'
-          # Start session: "بدء جلسة" button in the idle card (centered card).
-          ClickAt ($cx - 60) ($cy + 60)
+          # Start session: "بدء جلسة" button in the idle card (centered card;
+          # measured: button center is cx, cy+91 in the ORIGINAL layout).
+          ClickAt $cx ($cy + 91)
           Start-Sleep -Seconds 3
           Shot '04-start-dialog.png'
           # Start dialog (width 380, centered): dropdown first, then minutes field
@@ -213,14 +215,17 @@ jobs:
           # Click dropdown, pick 2nd item ("مدة محددة").
           ClickAt $cx ($cy - 60)
           Start-Sleep -Seconds 2
-          ClickAt $cx ($cy + 30)
+          # Dropdown menu aligns the selected (1st) item with the field, so the
+          # 2nd item ("مدة محددة") sits one row (~48px) below the field center.
+          ClickAt $cx $cy
           Start-Sleep -Seconds 2
           Shot '04b-start-dialog-fixed.png'
           # Minutes field: click, select all, type 1.
           ClickAt $cx ($cy + 10)
           Keys '^(a)'; Keys '1'
-          # "ابدأ" action (left of "إلغاء" in RTL actions row, bottom of dialog).
-          ClickAt ($cx - 60) ($cy + 150)
+          # "ابدأ" action: far-left button of the RTL actions row (dialog is
+          # 380 wide + padding, centered; measured center ~cx-145, cy+140).
+          ClickAt ($cx - 145) ($cy + 140)
           Start-Sleep -Seconds 4
           Shot '05-session-running.png'
           # Wait for the 1-minute fixed session to expire, then the expired chip
@@ -229,19 +234,24 @@ jobs:
           Start-Sleep -Seconds 75
           Shot '07-partition-detail-expired.png'
           # Try adding from the menu: must be BLOCKED with the expiry message.
-          ClickAt ($cx - 60) ($cy + 130)
+          # Timer card is the RIGHT card (RTL Row, flex 5); its buttons are
+          # centered at ~cx+278, and with the expired chip the row sits ~cy+157.
+          ClickAt ($cx + 278) ($cy + 157)
           Start-Sleep -Seconds 3
           Shot '08-menu-blocked.png'
-          # Back to dashboard: back arrow top-RIGHT in RTL.
-          ClickAt ($cl + $cw - 28) ($ct + 28)
+          # Back to dashboard: back arrow top-RIGHT in RTL (48px button,
+          # center ~28px inside the padded content corner).
+          ClickAt ($cl + $cw - 52) ($ct + 52)
           Start-Sleep -Seconds 3
-          # Settings: 4th NavigationRail destination (left rail, ~104px wide).
-          ClickAt ($cl + 64) ($ct + 470)
+          # Settings: 4th NavigationRail destination (left rail, ~104px wide;
+          # 4 destinations centered vertically, 4th center ~ct+425).
+          ClickAt ($cl + 64) ($ct + 425)
           Start-Sleep -Seconds 3
           Shot '04a-settings-gate.png'
-          # Gate dialog: password field (center), "فتح" button.
+          # Gate dialog: password field (center); ENTER submits (the field's
+          # onSubmitted pops with true — no need to click the "فتح" button).
           ClickAt $cx ($cy - 11); Keys 'AdminPass123'
-          ClickAt ($cx - 58) ($cy + 59)
+          Keys '{ENTER}'
           Start-Sleep -Seconds 4
           Shot '04-settings.png'
           try { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue } catch {}
@@ -253,7 +263,8 @@ jobs:
           $g2 = ClientGeom $proc2.MainWindowHandle
           $cx = $g2.cx; $cy = $g2.cy
           Shot '05-login.png'
-          ClickAt $cx ($cy - 40); Keys 'admin'
+          # Username field: measured center ~cy+8 in the ORIGINAL login layout.
+          ClickAt $cx ($cy + 8); Keys 'admin'
           Keys '{TAB}'; Keys 'AdminPass123'
           Shot '05b-login-filled.png'
           Keys '{TAB}'; Keys '{ENTER}'
@@ -272,14 +283,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.5.0
-          name: PlayHub Manager v1.5 (Apple redesign)
+          name: PlayHub Manager v1.5 (Instinct)
           prerelease: true
           files: "installer/output/PlayHub Manager - Instinct.exe"
           body: |
-            PlayHub Manager v1.5 — second AI's build, fixed + Apple-style redesigned.
+            PlayHub Manager v1.5 — second AI's (Instinct) build, original design preserved.
             Fixes: Fixed-expiry chip + menu-add block restored (billing cap was already
-            correct); Windows runner generated in CI.
-            Design: Apple HIG dark palette (no blue), green #30D158 accent, Liquid
-            Glass, gamepad logo, flat-2D spinning loader.
+            correct); Windows runner generated in CI; all numbers render as Western
+            digits (0-9).
+            Design: exactly as the second AI made it — no design changes.
             Installer is UNSIGNED — Windows SmartScreen will warn on first run; choose "Run anyway".
             Installs to C:\Program Files\PlayHub Manager with a desktop icon.
