@@ -1,8 +1,6 @@
 /// تفاصيل الـ Partition: بدء جلسة، عدّاد حي، منيو، إيقاف/استئناف، إنهاء ودفع (7.4)
 library;
 
-import 'dart:ui' show FontFeature;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
