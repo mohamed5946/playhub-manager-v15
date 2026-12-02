@@ -38,13 +38,13 @@ jobs:
       - name: Verify installer
         shell: pwsh
         run: |
-          $f = Get-Item installer/output/PlayHubManager-Setup.exe
+          $f = Get-Item "installer/output/PlayHub Manager - Instinct.exe"
           Write-Host "Installer: $($f.Length) bytes"
           (Get-FileHash $f.FullName -Algorithm SHA256).Hash
       - uses: actions/upload-artifact@v4
         with:
           name: PlayHubManager-Windows-Installer
-          path: installer/output/PlayHubManager-Setup.exe
+          path: "installer/output/PlayHub Manager - Instinct.exe"
       - uses: actions/upload-artifact@v4
         with:
           name: PlayHubManager-Windows-Release
@@ -173,7 +173,7 @@ jobs:
             Write-Host "window=($($wr.Left),$($wr.Top))-($($wr.Right),$($wr.Bottom)) client=($($pt.X),$($pt.Y)) ${w}x$hh center=($cx,$cy)"
             return @{ cl=$pt.X; ct=$pt.Y; cw=$w; ch=$hh; cx=$cx; cy=$cy }
           }
-          $setup = "$PWD\installer\output\PlayHubManager-Setup.exe"
+          $setup = "$PWD\installer\output\PlayHub Manager - Instinct.exe"
           if (-not (Test-Path $setup)) { Write-Host 'NO SETUP EXE - skipping screenshots'; exit 0 }
           Write-Host 'Silent install...'
           try { Start-Process -FilePath $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait } catch { Write-Host "Install FAILED: $_"; exit 0 }
@@ -274,7 +274,7 @@ jobs:
           tag_name: v1.5.0
           name: PlayHub Manager v1.5 (Apple redesign)
           prerelease: true
-          files: installer/output/PlayHubManager-Setup.exe
+          files: "installer/output/PlayHub Manager - Instinct.exe"
           body: |
             PlayHub Manager v1.5 — second AI's build, fixed + Apple-style redesigned.
             Fixes: Fixed-expiry chip + menu-add block restored (billing cap was already
